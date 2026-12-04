@@ -52,14 +52,15 @@ except ImportError:
 
 extra_compile_args = []
 extra_objects = []
+# Needs C++20 or later compiler to avoid ATen compilation error.
 if IS_WINDOWS:
-    extra_compile_args.append('/std:c++17')
+    extra_compile_args.append('/std:c++20')
     extra_compile_args.append('/Zc:__cplusplus')
     extra_compile_args.append('/openmp')
     if 'CXX' in os.environ and os.path.basename(os.environ['CXX']).startswith('clang'):
         extra_objects.append('libomp.lib')
 else:
-    extra_compile_args.append('-std=c++17')
+    extra_compile_args.append('-std=c++20')
     extra_compile_args.append('-fopenmp')
 
 

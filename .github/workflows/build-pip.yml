@@ -22,7 +22,7 @@ jobs:
 
     env:
       swiftshader_DIR: ${{ github.workspace }}/swiftshader
-      swiftshader_COMMIT_ID: 23b93c7cfe27e205e178a135a6ea24d1dcba1068
+      swiftshader_COMMIT_ID: "9c8d15f4c7e2cf9c4e6cdc9863ec535331215f5a"
 
     steps:
       - uses: actions/checkout@v4
@@ -31,7 +31,7 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.13'
+          python-version: '3.15'
 
       #- uses: conda-incubator/setup-miniconda@v3
       #  with:
@@ -70,7 +70,7 @@ jobs:
       - name: Build (SwiftShader)
         if: runner.os == 'Linux' && steps.cache-swiftshader.outputs.cache-hit != 'true'
         run: |
-          git clone https://github.com/google/swiftshader.git ${{env.swiftshader_DIR}}
+          git clone https://github.com/chrismile/swiftshader.git ${{env.swiftshader_DIR}}
           git -C ${{env.swiftshader_DIR}} checkout ${{env.swiftshader_COMMIT_ID}}
           git -C ${{env.swiftshader_DIR}} submodule update --init
           cmake ${{env.swiftshader_DIR}} -B ${{env.swiftshader_DIR}}/build -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}}
