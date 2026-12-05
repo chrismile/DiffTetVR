@@ -454,14 +454,21 @@ if glslang_validator_path is None:
                 'third_party', 'VulkanSDK', os.listdir('third_party/VulkanSDK')[0], os_arch))
         vulkan_bin_path = os.path.join(vulkan_sdk_root, 'bin')
         vulkan_lib_path = os.path.join(vulkan_sdk_root, 'lib')
+        vulkan_loader_prefix = os.path.join(vulkan_lib_path, 'VulkanLoader')
+        vulkan_library_paths = os.pathsep.join([os.path.join(vulkan_loader_prefix, 'lib'), vulkan_lib_path])
+        vulkan_cmake_prefixes = os.pathsep.join([vulkan_sdk_root, vulkan_loader_prefix])
+        if 'CMAKE_PREFIX_PATH' in env_cmake:
+            env_cmake['CMAKE_PREFIX_PATH'] = vulkan_cmake_prefixes + os.pathsep + env_cmake['CMAKE_PREFIX_PATH']
+        else:
+            env_cmake['CMAKE_PREFIX_PATH'] = vulkan_cmake_prefixes
         if 'PATH' in env_cmake:
-            env_cmake['PATH'] += f':{vulkan_bin_path}'
+            env_cmake['PATH'] = vulkan_bin_path + os.pathsep + env_cmake['PATH']
         else:
             env_cmake['PATH'] = vulkan_bin_path
         if 'LD_LIBRARY_PATH' in env_cmake:
-            env_cmake['LD_LIBRARY_PATH'] += f':{vulkan_lib_path}'
+            env_cmake['LD_LIBRARY_PATH'] = vulkan_library_paths + os.pathsep + env_cmake['LD_LIBRARY_PATH']
         else:
-            env_cmake['LD_LIBRARY_PATH'] = vulkan_lib_path
+            env_cmake['LD_LIBRARY_PATH'] = vulkan_library_paths
         env_cmake['VULKAN_SDK'] = vulkan_sdk_root
         glslang_validator_path = shutil.which('glslangValidator', path=vulkan_bin_path)
 
@@ -499,7 +506,7 @@ if cmake_found:
             '-DCMAKE_BUILD_TYPE=Release',
             f'-DVOLK_INCLUDE_DIR={volk_header_path}',
             '-DCMAKE_POSITION_INDEPENDENT_CODE=ON'], env=env_cmake, check=True)
-        subprocess.run([cmake_exec, '--build', f'{tmp_path}/build', '--config', 'Release'], check=True)
+        subprocess.run([cmake_exec, '--build', f'{tmp_path}/build', '--config', 'Release'], env=env_cmake, check=True)
 else:
     # fuchsia_radix_sort
     include_dirs += [
