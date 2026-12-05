@@ -175,6 +175,18 @@ def rmtree_ex(dir_path):
         shutil.rmtree(dir_path)
 
 
+def download_with_user_agent(url, filename):
+    url_opener_class = getattr(urllib.request, 'URLopener', None)
+    if url_opener_class is not None:
+        opener = url_opener_class()
+        opener.addheader('User-Agent', 'Mozilla/5.0')
+        return opener.retrieve(url, filename)
+    request = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+    with urlopen(request) as response, open(filename, 'wb') as output_file:
+        shutil.copyfileobj(response, output_file)
+        return filename, response.info()
+
+
 #sgl_sources = [ 'third_party/sgl/src/Graphics/Vulkan/Utils/Device.cpp' ]
 #sgl_sources += find_all_sources_in_dir('third_party/sgl/src/Graphics/Vulkan/Buffers')
 #sgl_sources += find_all_sources_in_dir('third_party/sgl/src/Graphics/Vulkan/Image')
@@ -390,10 +402,7 @@ if glslang_validator_path is None:
             if not os.path.isdir('C:\\VulkanSDK'):
                 vulkan_installer_exe = f'VulkanSDK-{vulkan_version}-Installer.exe'
                 vulkan_sdk_url = f'https://sdk.lunarg.com/sdk/download/1.4.304.0/windows/{vulkan_installer_exe}'
-                opener = urllib.request.URLopener()
-                opener.addheader('User-Agent', 'Mozilla/5.0')
-                filename, headers = opener.retrieve(vulkan_sdk_url, f'third_party/{vulkan_installer_exe}')
-                f'third_party/{vulkan_installer_exe}'
+                filename, headers = download_with_user_agent(vulkan_sdk_url, f'third_party/{vulkan_installer_exe}')
                 subprocess.run([
                     f'third_party/{vulkan_installer_exe}',
                     '--accept-licenses', '--default-answer', '--confirm-command', 'install'], check=True)
@@ -417,9 +426,7 @@ if glslang_validator_path is None:
             # if not os.path.isdir(f'third_party/vulkan-sdk'):
             #     urllib.request.urlretrieve(vulkan_sdk_url, f'third_party/vulkan-sdk.tar.gz')
             # https://stackoverflow.com/questions/34957748/http-error-403-forbidden-with-urlretrieve
-            opener = urllib.request.URLopener()
-            opener.addheader('User-Agent', 'Mozilla/5.0')
-            filename, headers = opener.retrieve(vulkan_sdk_url, 'third_party/vulkan-sdk.tar.gz')
+            filename, headers = download_with_user_agent(vulkan_sdk_url, 'third_party/vulkan-sdk.tar.gz')
             with tarfile.open('third_party/vulkan-sdk.tar.gz', 'r') as tar_ref:
                 tar_ref.extractall('third_party/VulkanSDK')
             os.remove('third_party/vulkan-sdk.tar.gz')

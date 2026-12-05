@@ -30,6 +30,7 @@
 #include "RadixSortHelper.hpp"
 
 #ifdef USE_FUCHSIA_RADIX_SORT_CMAKE
+#include <cstdlib>
 #include <radix_sort/radix_sort_vk.h>
 #endif
 
