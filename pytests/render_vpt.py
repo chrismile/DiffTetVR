@@ -379,6 +379,8 @@ if __name__ == '__main__':
     if not os.path.isdir(data_dir):
         data_dir = '/media/christoph/Elements/Datasets/Scalar/'
     if not os.path.isdir(data_dir):
+        data_dir = '/run/media/christoph/Elements/Datasets/Scalar/'
+    if not os.path.isdir(data_dir):
         data_dir = '/home/christoph/datasets/Flow/Scalar/'
     if test_case == 'Custom':
         vpt.load_volume_file(args.file)

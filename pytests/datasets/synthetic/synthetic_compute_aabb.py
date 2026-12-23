@@ -54,7 +54,7 @@ def main():
     colmap_command = args.colmap_path if args.colmap_path is not None else "colmap"
 
     datasets_path = args.datasets_path
-    datasets_folder_default = '/media/christoph/Elements16C/Datasets/NeRF/nerf_synthetic'
+    datasets_folder_default = '/run/media/christoph/Elements16C/Datasets/NeRF/nerf_synthetic'
     if datasets_path is None and os.path.isdir(datasets_folder_default):
         datasets_path = datasets_folder_default
     if datasets_path is None:

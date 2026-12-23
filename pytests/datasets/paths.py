@@ -44,6 +44,8 @@ def get_regular_grids_path():
         regular_grids_path = os.path.join(pathlib.Path.home(), 'datasets/Flow/Scalar')
     if not os.path.isdir(regular_grids_path):
         regular_grids_path = f'/media/{getpass.getuser()}/Elements/Datasets/Scalar'
+    if not os.path.isdir(regular_grids_path):
+        regular_grids_path = f'/run/media/{getpass.getuser()}/Elements/Datasets/Scalar'
     return regular_grids_path
 
 
@@ -53,4 +55,6 @@ def get_nerf_datasets_path():
         regular_grids_path = os.path.join(pathlib.Path.home(), 'datasets/NeRF')
     if not os.path.isdir(regular_grids_path):
         regular_grids_path = f'/media/{getpass.getuser()}/Elements16C/Datasets/NeRF'
+    if not os.path.isdir(regular_grids_path):
+        regular_grids_path = f'/run/media/{getpass.getuser()}/Elements16C/Datasets/NeRF'
     return regular_grids_path
